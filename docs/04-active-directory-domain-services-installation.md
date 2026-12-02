@@ -715,11 +715,9 @@ Because DC01 is the first and only Domain Controller in this lab, its DNS client
 For example:
 
 ```text
-DC01 IP Address: 192.168.80.10
-Preferred DNS: 192.168.80.10
+DC01 IP Address: 192.168.164.10
+Preferred DNS: 192.168.164.10
 ```
-
-The example IP must be replaced with the actual static IP address assigned to DC01.
 
 The DNS Server role must be installed and running before using DC01 as its own DNS resolver.
 
