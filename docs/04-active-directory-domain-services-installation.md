@@ -82,7 +82,7 @@ I reviewed the following settings:
 
 I confirmed that DC01 was configured with a static IPv4 address.
 
-![alt text](../images/03-initial-server-configuration/01-server-network-verification.png)
+![alt text](../images/04-active-directory-domain-services-installation/01-server-network-verification.png)
 
 *Figure 1: Verifying the computer name and network configuration before installing Active Directory.*
 
@@ -105,7 +105,7 @@ Server Manager is a Windows Server administration tool used to install and manag
 
 The Add Roles and Features Wizard opened.
 
-![alt text](../images/03-initial-server-configuration/02-add-roles-features.png)
+![alt text](../images/04-active-directory-domain-services-installation/02-add-roles-features.png)
 
 *Figure 2: Opening the Add Roles and Features Wizard in Server Manager.*
 
@@ -139,7 +139,7 @@ Role-based or feature-based installation allows administrators to install server
 
 For this lab, I selected this option because I needed to install Active Directory Domain Services directly on DC01.
 
-![alt text](../images/03-initial-server-configuration/03-installation-type.png)
+![alt text](../images/04-active-directory-domain-services-installation/03-installation-type.png)
 
 *Figure 3: Selecting role-based or feature-based installation.*
 
@@ -169,7 +169,7 @@ The server selection page allows administrators to choose the destination server
 
 In this lab, DC01 was the only Windows Server available.
 
-![alt text](../images/03-initial-server-configuration/04-select-destination-server.png)
+![alt text](../images/04-active-directory-domain-services-installation/04-select-destination-server.png)
 
 *Figure 4: Selecting DC01 as the destination server.*
 
@@ -198,7 +198,7 @@ The required management tools and dependencies were automatically selected.
 5. Confirmed that Active Directory Domain Services was selected.
 6. Clicked **Next**.
 
-![alt text](../images/03-initial-server-configuration/05-select-adds-role.png)
+![alt text](../images/04-active-directory-domain-services-installation/05-select-adds-role.png)
 
 *Figure 5: Selecting the Active Directory Domain Services role.*
 
@@ -219,7 +219,7 @@ Examples include:
 * Active Directory PowerShell module
 * Additional AD DS management tools
 
-![alt text](../images/03-initial-server-configuration/06-add-required-features.png)
+![alt text](../images/04-active-directory-domain-services-installation/06-add-required-features.png)
 
 *Figure 6: Adding the required Active Directory Domain Services management features.*
 
@@ -257,7 +257,7 @@ The next step was to install the selected server role.
 4. Waited for Windows Server to install the required components.
 5. Confirmed that the installation completed successfully.
 
-![alt text](../images/03-initial-server-configuration/07-adds-installation.png)
+![alt text](../images/04-active-directory-domain-services-installation/07-adds-installation.png)
 
 *Figure 7: Installing Active Directory Domain Services on Windows Server 2019.*
 
@@ -285,7 +285,7 @@ It allows users and computers to access resources based on their domain identiti
 
 5. The Active Directory Domain Services Configuration Wizard opened.
 
-![alt text](../images/03-initial-server-configuration/08-promote-domain-controller.png)
+![alt text](../images/04-active-directory-domain-services-installation/08-promote-domain-controller.png)
 
 *Figure 8: Starting the Domain Controller promotion process.*
 
@@ -327,7 +327,7 @@ For this lab, I created a new forest containing a single domain.
 | Root Domain Name        | rapaljotlab.local |
 | First Domain Controller | DC01              |
 
-![alt text](../images/03-initial-server-configuration/09-create-new-forest.png)
+![alt text](../images/04-active-directory-domain-services-installation/09-create-new-forest.png)
 
 *Figure 9: Creating a new Active Directory forest named rapaljotlab.local.*
 
@@ -397,7 +397,7 @@ The DSRM password is used for recovery and maintenance operations involving Acti
 
 > **Security Note:** The DSRM password must be stored securely and should never appear in screenshots or public project documentation.
 
-![alt text](../images/03-initial-server-configuration/10-domain-controller-options.png)
+![alt text](../images/04-active-directory-domain-services-installation/10-domain-controller-options.png)
 
 *Figure 10: Configuring Domain Controller options, DNS, Global Catalog, and DSRM settings.*
 
@@ -419,7 +419,7 @@ This warning is generally expected when creating a new standalone lab forest wit
 2. Left **Create DNS delegation** unchecked.
 3. Clicked **Next**.
 
-![alt text](../images/03-initial-server-configuration/11-dns-options.png)
+![alt text](../images/04-active-directory-domain-services-installation/11-dns-options.png)
 
 *Figure 11: Reviewing DNS options during Domain Controller promotion.*
 
@@ -452,7 +452,7 @@ For example, users can sign in using:
 ```text
 RAPALJOTLAB\username
 ```
-![alt text](../images/03-initial-server-configuration/12-netbios-domain-name.png)
+![alt text](../images/04-active-directory-domain-services-installation/12-netbios-domain-name.png)
 
 *Figure 12: Configuring the NetBIOS domain name for the Active Directory environment.*
 
@@ -506,7 +506,7 @@ The SYSVOL folder contains files that must be accessible to domain computers, in
 4. Left the default paths unchanged.
 5. Clicked **Next**.
 
-![alt text](../images/03-initial-server-configuration/13-adds-database-paths.png)
+![alt text](../images/04-active-directory-domain-services-installation/13-adds-database-paths.png)
 
 *Figure 13: Configuring Active Directory database, log, and SYSVOL storage locations.*
 
@@ -531,7 +531,7 @@ Before beginning the Domain Controller promotion, I reviewed the selected config
 
 After verifying the configuration, I clicked **Next**.
 
-![alt text](../images/03-initial-server-configuration/14-review-adds-configuration.png)
+![alt text](../images/04-active-directory-domain-services-installation/14-review-adds-configuration.png)
 
 *Figure 14: Reviewing the Active Directory Domain Services configuration before installation.*
 
@@ -554,7 +554,7 @@ Some warnings may appear during the prerequisite checks.
 
 Warnings should be reviewed before continuing. A warning does not necessarily prevent installation.
 
-![alt text](../images/03-initial-server-configuration/15-prerequisites-check.png)
+![alt text](../images/04-active-directory-domain-services-installation/15-prerequisites-check.png)
 
 *Figure 15: Running prerequisite checks before promoting DC01 to a Domain Controller.*
 
@@ -576,7 +576,7 @@ Windows Server performed the required configuration tasks, including:
 
 After the configuration completed, Windows Server restarted automatically.
 
-![alt text](../images/03-initial-server-configuration/16-domain-controller-installation.png)
+![alt text](../images/04-active-directory-domain-services-installation/16-domain-controller-installation.png)
 
 *Figure 16: Installing and configuring the first Active Directory Domain Controller.*
 
@@ -604,7 +604,7 @@ After promoting DC01 to a Domain Controller, the server used Active Directory do
 
 The built-in Administrator account is now associated with the Active Directory domain.
 
-![alt text](../images/03-initial-server-configuration/17-domain-controller-login.png)
+![alt text](../images/04-active-directory-domain-services-installation/17-domain-controller-login.png)
 
 *Figure 17: Signing in to DC01 using the Active Directory domain Administrator account.*
 
@@ -625,7 +625,7 @@ After logging in, I verified that Active Directory Domain Services was installed
 
 This indicated that the required server roles had been installed.
 
-![alt text](../images/03-initial-server-configuration/18-verify-adds-installation.png)
+![alt text](../images/04-active-directory-domain-services-installation/18-verify-adds-installation.png)
 
 *Figure 18: Verifying the AD DS and DNS roles in Server Manager.*
 
@@ -659,7 +659,7 @@ Active Directory Users and Computers is a management tool that allows administra
 * Organizational Units
 * Domain objects
 
-![alt text](../images/03-initial-server-configuration/19-active-directory-users-computers.png)
+![alt text](../images/04-active-directory-domain-services-installation/19-active-directory-users-computers.png)
 
 *Figure 19: Verifying the newly created Active Directory domain using Active Directory Users and Computers.*
 
@@ -696,7 +696,7 @@ NetBIOSName  : RAPALJOTLAB
 
 The actual output contains additional domain properties.
 
-![alt text](../images/03-initial-server-configuration/20-verify-ad-domain.png)
+![alt text](../images/04-active-directory-domain-services-installation/20-verify-ad-domain.png)
 
 *Figure 20: Verifying the Active Directory domain using PowerShell.*
 
@@ -740,7 +740,7 @@ The DNS Server role must be installed and running before using DC01 as its own D
 
 I also reviewed the DNS records associated with the Active Directory domain.
 
-![alt text](../images/03-initial-server-configuration/21-verify-dns-zone.png)
+![alt text](../images/04-active-directory-domain-services-installation/21-verify-dns-zone.png)
 
 *Figure 21: Verifying the Active Directory-integrated DNS zone.*
 
@@ -768,7 +768,7 @@ nslookup dc01.rapaljotlab.local
 
 The DNS response should resolve the hostname to the static IP address assigned to DC01.
 
-![alt text](../images/03-initial-server-configuration/22-domain-dns-resolution.png)
+![alt text](../images/04-active-directory-domain-services-installation/22-domain-dns-resolution.png)
 
 *Figure 22: Testing Active Directory domain name resolution using nslookup.*
 
@@ -799,7 +799,7 @@ It helps administrators identify problems with:
 
 The diagnostic results were reviewed to identify any errors or warnings requiring investigation.
 
-![alt text](../images/03-initial-server-configuration/23-dcdiag-health-check.png)
+![alt text](../images/04-active-directory-domain-services-installation/23-dcdiag-health-check.png)
 
 *Figure 23: Performing a Domain Controller diagnostic test using dcdiag.*
 

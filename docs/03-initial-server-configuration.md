@@ -92,7 +92,7 @@ It provides access to important server settings, including:
 
 If Server Manager does not open automatically, it can be launched from the Start menu.
 
-![alt text](../images/server-manager-dashboard.png)
+![alt text](../images/03-initial-server-configuration/01-server-manager-dashboard.png)
 
 *Figure 1: Windows Server 2019 Server Manager dashboard.*
 
@@ -110,8 +110,7 @@ The next step was to access the server's local configuration settings.
 4. Located the **Computer name** field under the Properties section.
 
 This page displays important information about the local server, including its current computer name and network configuration.
-
-![alt text](../images/local-server-properties.png)
+![alt text](../images/03-initial-server-configuration/02-local-server-properties.png)
 
 *Figure 2: Viewing the Local Server properties in Server Manager.*
 
@@ -134,7 +133,7 @@ The **Computer Name/Domain Changes** window appeared.
 
 This window allows administrators to change the computer name and configure domain or workgroup membership.
 
-![alt text](../images/system-properties-computer-name.png)
+![alt text](../images/03-initial-server-configuration/03-system-properties-computer-name.png)
 
 *Figure 3: Accessing the Computer Name settings through System Properties.*
 
@@ -172,7 +171,7 @@ At this stage, the server was still a standalone Windows Server installation.
 
 Active Directory Domain Services had not yet been configured.
 
-![alt text](../images/rename-server-dc01.png)
+![alt text](../images/03-initial-server-configuration/04-rename-server-dc01.png)
 
 *Figure 4: Changing the Windows Server computer name to DC01.*
 
@@ -232,7 +231,7 @@ I used both the Windows graphical interface and Command Prompt to verify the com
 
 This confirmed that the server name had been updated successfully.
 
-![alt text](../images/verify-server-manager-name.png)
+![alt text](../images/03-initial-server-configuration/05-verify-server-manager-name.png)
 
 *Figure 5: Verifying that the computer name is DC01 in Server Manager.*
 
@@ -265,7 +264,7 @@ DC01
 
 The command returned `DC01`, confirming that Windows Server was using the new computer name.
 
-![alt text](../images/verify-hostname-command.png)
+![alt text](../images/03-initial-server-configuration/06-verify-hostname-command.png)
 
 *Figure 6: Verifying the Windows Server computer name using the hostname command.*
 
@@ -291,7 +290,7 @@ DC01
 
 The command displays the computer name stored in the Windows environment variables.
 
-![alt text](../images/DC01-2026-10-17-19-30-34.png)
+![alt text](../images/03-initial-server-configuration/06A.png)
 
 This provides another method of verifying the server configuration.
 
@@ -469,7 +468,7 @@ VMware Workstation provides several network connection modes.
 
 For this lab, NAT networking was selected to allow communication between virtual machines while maintaining access to external networks through the host.
 
-![alt text](../images/vmware-network-adapter.png)
+![alt text](../images/03-initial-server-configuration/07-vmware-network-adapter.png)
 
 *Figure 7: Reviewing the virtual network adapter settings in VMware Workstation.*
 
@@ -494,7 +493,7 @@ VMware commonly uses the following virtual networks:
 * `VMnet1` — Host-only
 * `VMnet8` — NAT
 
-![alt text](../images/vmware-virtual-network-editor.png)
+![alt text](../images/03-initial-server-configuration/09-vmware-virtual-network-editor.png)
 
 *Figure 8: Examining VMnet8 in VMware Virtual Network Editor.*
 
@@ -521,14 +520,14 @@ The subnet mask `255.255.255.0` defines the network portion of the IP address.
 
 For this example, valid host addresses generally range from:
 
-`192.168.164.128` to `192.168.164.254`
+`192.168.164.1` to `192.168.164.254`
 
 However, some addresses are reserved for the VMware host adapter, NAT gateway, or other devices.
 
 > **Important:** The IP address assigned to DC01 must be unused and outside the VMware DHCP allocation range.
 
 
-![alt text](../images/vmware-virtual-network-editor.png)
+![alt text](../images/03-initial-server-configuration/09-vmware-virtual-network-editor.png)
 
 
 *Figure 9: Identifying the NAT network subnet and subnet mask.*
@@ -557,7 +556,7 @@ Default Gateway: 192.168.164.2
 
 The actual gateway address depends on the VMware network configuration.
 
-![alt text](../images/vmware-nat-gateway.png)
+![alt text](../images/03-initial-server-configuration/10-vmware-nat-gateway.png)
 
 *Figure 10: Identifying the default gateway in VMware NAT settings.*
 
@@ -581,7 +580,7 @@ I selected an unused static IP address within the same subnet but outside the DH
 
 This helps prevent IP address conflicts between the static server address and dynamically assigned addresses.
 
-![alt text](../images/vmware-dhcp-settings.png)
+![alt text](../images/03-initial-server-configuration/11-vmware-dhcp-settings.png)
 
 *Figure 11: Reviewing the VMware DHCP address allocation range.*
 
@@ -618,7 +617,7 @@ The `ipconfig /all` command displays detailed network configuration information,
 * DHCP status
 * DHCP server address
 
-![alt text](../images/ipconfig-before-static-ip.png)
+![alt text](../images/03-initial-server-configuration/12-ipconfig-before-static-ip.png)
 
 *Figure 12: Viewing the existing network configuration using ipconfig /all.*
 
@@ -676,7 +675,7 @@ ncpa.cpl
 
 This opened the **Network Connections** window directly.
 
-![alt text](../images/network-connections.png)
+![alt text](../images/03-initial-server-configuration/13-network-connections.png)
 
 *Figure 13: Opening the Network Connections window in Windows Server 2019.*
 
@@ -695,7 +694,7 @@ After opening Network Connections, I accessed the properties of the active netwo
 
 This window displays the network components and protocols associated with the selected adapter.
 
-![alt text](../images/ethernet-properties.png)
+![alt text](../images/03-initial-server-configuration/14-ethernet-properties.png)
 
 *Figure 14: Opening the Ethernet network adapter properties.*
 
@@ -723,7 +722,7 @@ This allows a DHCP server to assign network settings dynamically.
 
 For DC01, I changed this configuration to use a static IP address.
 
-![alt text](../images/ipv4-properties.png)
+![alt text](../images/03-initial-server-configuration/15-ipv4-properties.png)
 
 *Figure 15: Accessing IPv4 configuration settings.*
 
@@ -741,9 +740,9 @@ I then entered the selected network configuration.
 
 | Setting         | Example Value |
 | --------------- | ------------- |
-| IP Address      | 192.168.80.10 |
+| IP Address      | 192.168.164.10 |
 | Subnet Mask     | 255.255.255.0 |
-| Default Gateway | 192.168.80.2  |
+| Default Gateway | 192.168.164.2  |
 
 The IP address must belong to the VMware virtual network and must not conflict with another device.
 
@@ -751,7 +750,7 @@ The IP address must belong to the VMware virtual network and must not conflict w
 
 **IP Address**
 
-`192.168.80.10`
+`192.168.164.10`
 
 This is the unique IPv4 address assigned to DC01 in the example lab network.
 
@@ -763,13 +762,13 @@ The subnet mask determines which portion of the IP address identifies the local 
 
 **Default Gateway**
 
-`192.168.80.2`
+`192.168.164.2`
 
 The default gateway is used to send traffic to destinations outside the local subnet.
 
 > These are demonstration values. The actual configuration must match the VMware virtual network.
 
-![alt text](../images/static-ip-configuration.png)
+![alt text](../images/03-initial-server-configuration/16-static-ip-configuration.png)
 
 *Figure 16: Assigning a static IPv4 address to Windows Server 2019.*
 
@@ -814,9 +813,9 @@ After installing Active Directory Domain Services and the DNS Server role, DC01 
 ### Example
 
 ```text
-Server IP Address: 192.168.80.10
+Server IP Address: 192.168.164.10
 
-Preferred DNS Server: 192.168.80.10
+Preferred DNS Server: 192.168.164.10
 ```
 
 This allows the server to use its own DNS service to resolve Active Directory-related names.
@@ -863,7 +862,7 @@ Default Gateway . . . . .  : 192.168.164.2
 
 The actual output depends on the network settings configured in VMware.
 
-![alt text](../images/verify-static-ip.png)
+![alt text](../images/03-initial-server-configuration/17-verify-static-ip.png)
 
 *Figure 17: Verifying the static IPv4 address using ipconfig /all.*
 
@@ -931,7 +930,7 @@ A successful response indicates that the server can reach the gateway on its loc
 
 > Some devices or firewalls may block ICMP traffic, so an unsuccessful ping does not always indicate a network failure.
 
-![alt text](../images/ping-default-gateway.png)
+![alt text](../images/03-initial-server-configuration/18-ping-default-gateway.png)
 
 *Figure 18: Testing communication between DC01 and the VMware NAT gateway.*
 
@@ -975,7 +974,7 @@ If DNS has already been changed to DC01's own IP address but the DNS Server role
 
 In that case, DNS should be tested again after the DNS Server role is configured.
 
-![alt text](../images/dns-resolution-test.png)
+![alt text](../images/03-initial-server-configuration/19-dns-resolution-test.png)
 
 *Figure 19: Testing DNS name resolution using nslookup.*
 
@@ -1123,3 +1122,4 @@ This configuration prepares DC01 for its future role as an Active Directory Doma
 The next phase of the lab is to install **Active Directory Domain Services (AD DS)** and promote DC01 to a Domain Controller.
 
 ---
+   

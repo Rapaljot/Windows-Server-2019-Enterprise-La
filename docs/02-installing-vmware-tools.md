@@ -1,72 +1,141 @@
+
 ## Installing VMware Tools
 
-VMware Tools was installed on the Windows Server virtual machine to improve the integration and performance between the virtual machine and VMware Workstation.
+VMware Tools was installed on the Windows Server 2019 virtual machine to improve performance, usability, and integration with VMware Workstation.
+
+VMware Tools provides additional drivers and utilities that allow the guest operating system to communicate more efficiently with the virtualization platform.
 
 ### Step 1 — Start the Virtual Machine
 
-Start the Windows Server 2019 virtual machine and log in using the administrator account.
-![alt text](../images/02-installing-vmware-tools/01.png)
+1. Open **VMware Workstation**.
+2. Select the **Windows Server 2019** virtual machine.
+3. Click **Power on this virtual machine**.
+4. Wait for Windows Server 2019 to start.
+5. Log in using the local **Administrator** account.
+
+![Windows Server 2019 Virtual Machine](../images/02-installing-vmware-tools/01.png)
+
+*Figure 1: Windows Server 2019 virtual machine running in VMware Workstation.*
 
 ### Step 2 — Mount VMware Tools
 
-From the VMware Workstation menu, select:
+1. Make sure the Windows Server 2019 virtual machine is running.
+2. From the VMware Workstation menu, select:
 
-`VM > Install VMware Tools`
+   **VM > Install VMware Tools**
 
-This mounts the VMware Tools installation files as a virtual CD/DVD inside the Windows Server virtual machine.
-![alt text](../images/02-installing-vmware-tools/02.png)
-*Figure: Selecting the Install VMware Tools option from VMware Workstation.*
+3. VMware Workstation will mount the VMware Tools installation media as a virtual CD/DVD inside the Windows Server virtual machine.
+
+![Mount VMware Tools](../images/02-installing-vmware-tools/02.png)
+
+*Figure 2: Selecting the Install VMware Tools option from VMware Workstation.*
 
 ### Step 3 — Open the VMware Tools Installer
 
-Open **File Explorer** inside Windows Server and select **This PC**.
+1. Open **File Explorer** inside Windows Server 2019.
+2. Select **This PC** from the navigation panel.
+3. Locate the mounted **VMware Tools CD/DVD Drive**.
+4. Double-click the virtual drive to open it.
+5. Run the VMware Tools installer.
+6. If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation.
 
-Open the VMware Tools virtual CD/DVD drive.
+![VMware Tools Installation Media](../images/02-installing-vmware-tools/03.png)
 
-Run the VMware Tools installer.
+*Figure 3: Accessing the mounted VMware Tools installation media inside Windows Server 2019.*
 
-![alt text](../images/02-installing-vmware-tools/03.png)
-*Figure: VMware Tools installation media mounted inside Windows Server.*
+### Step 4 — Install VMware Tools
 
-### Step 4 — Start the Installation Wizard
+1. Wait for the **VMware Tools Setup Wizard** to appear.
+2. On the welcome screen, click **Next**.
 
-When the VMware Tools Setup wizard appears, click **Next**.
+![VMware Tools Setup Wizard](../images/02-installing-vmware-tools/04.png)
 
-Select **Typical** installation unless a custom configuration is required.
+*Figure 4: VMware Tools Setup Wizard welcome screen.*
 
-Click **Next** and then click **Install**.
-![alt text](../images/02-installing-vmware-tools/04.png)
-![alt text](../images/02-installing-vmware-tools/05.png)
-![alt text](../images/02-installing-vmware-tools/06.png)
+3. Select **Complete** as the installation type.
 
-*Figure: VMware Tools Setup wizard.*
+4. Click **Next** to continue.
+
+![VMware Tools Installation Type](../images/02-installing-vmware-tools/05.png)
+
+*Figure 5: Selecting the complete installation option in the VMware Tools Setup Wizard.*
+
+5. Review the installation settings.
+6. Click **Install** to begin the installation.
+7. Wait while Windows Server installs the VMware Tools components.
+
+![VMware Tools Installation](../images/02-installing-vmware-tools/06.png)
+
+*Figure 6: Starting the VMware Tools installation process.*
 
 ### Step 5 — Complete the Installation
 
-Wait for the installation process to complete.
+1. Wait for the VMware Tools installation process to finish.
+2. Confirm that the installation wizard displays a successful completion message.
+3. Click **Finish** to close the setup wizard.
 
-Once the installation is finished, click **Finish**.
-![alt text](../images/02-installing-vmware-tools/07.png)
-![alt text](../images/02-installing-vmware-tools/08.png)
+![VMware Tools Installation Progress](../images/02-installing-vmware-tools/07.png)
 
-### Step 6 — Restart the Server
+*Figure 7: VMware Tools installation progress inside Windows Server 2019.*
 
-Restart the Windows Server virtual machine when prompted so that all VMware Tools components can be loaded properly.
-![alt text](../images/02-installing-vmware-tools/09.png)
-*Figure: VMware Tools installation completed successfully.*
+![VMware Tools Installation Completed](../images/02-installing-vmware-tools/08.png)
 
-### Verification
+*Figure 8: Completing the VMware Tools Setup Wizard.*
 
-After restarting the server, I verified that VMware Tools was installed successfully.
+### Step 6 — Restart Windows Server 2019
 
-![alt text](../images/02-installing-vmware-tools/10.png)
+After installation, Windows Server may require a restart to load the newly installed VMware Tools components.
 
-VMware Tools improves the virtual machine by providing features such as:
+1. If prompted to restart, click **Yes**.
+2. Wait for Windows Server 2019 to restart.
+3. Log back in using the **Administrator** account.
+4. Confirm that the operating system starts normally.
 
-- Improved mouse and keyboard integration
-- Better display performance
-- Improved network and device support
-- Better communication between VMware Workstation and the virtual machine
-- Automatic adjustment of the virtual machine display resolution
+![Restart Windows Server](../images/02-installing-vmware-tools/09.png)
 
-The successful installation confirmed that the Windows Server 2019 virtual machine was properly integrated with VMware Workstation.
+*Figure 9: Restarting Windows Server 2019 after installing VMware Tools.*
+
+### Step 7 — Verify VMware Tools Installation
+
+After restarting the virtual machine, I checked that VMware Tools was installed successfully.
+
+#### Verification Procedure
+
+1. Log in to Windows Server 2019.
+2. Press **Windows + R**.
+3. Type:
+
+   ```text
+   services.msc
+   ```
+
+4. Press **Enter** to open the Services console.
+5. Locate the **VMware Tools** service.
+6. Verify that its status is **Running**.
+
+Alternatively, VMware Tools can be checked in **Control Panel > Programs > Programs and Features** to confirm that it appears in the list of installed applications.
+
+![VMware Tools Verification](../images/02-installing-vmware-tools/10.png)
+
+*Figure 10: Verifying the VMware Tools installation on Windows Server 2019.*
+
+### Benefits of Installing VMware Tools
+
+Installing VMware Tools provides several important improvements:
+
+- **Improved Mouse Integration:** Allows smoother movement of the mouse pointer between the host computer and the virtual machine.
+- **Improved Display Performance:** Provides display drivers and supports improved screen-resolution handling.
+- **Guest Operating System Communication:** Improves communication between VMware Workstation and the Windows Server guest operating system.
+- **Improved Device Support:** Provides VMware-specific drivers and utilities for supported virtual hardware.
+- **Guest Shutdown and Restart:** Supports guest operating system management through VMware Workstation.
+- **Time Synchronization:** Provides optional time synchronization functionality between the host and guest operating systems.
+
+### Result
+
+VMware Tools was installed on the Windows Server 2019 virtual machine.
+
+After installation, the virtual machine was restarted and the VMware Tools installation was checked.
+
+This completed an important part of the initial Windows Server 2019 virtual machine setup and prepared the environment for further server configuration and administration.
+
+---
